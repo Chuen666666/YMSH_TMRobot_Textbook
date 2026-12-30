@@ -6,8 +6,8 @@ These instructions apply to the entire repository.
 
 ## Project Overview
 
-This repository contains a bilingual VitePress textbook for the YMSH AI
-program's TM Robot courses. Traditional Chinese pages live directly under
+This repository contains a public bilingual VitePress textbook on TM Robot arms
+created by YMSH AI Program alumni. Traditional Chinese pages live directly under
 `docs/`; English pages live under `docs/en/`.
 
 ## Dependency Security
@@ -26,9 +26,8 @@ program's TM Robot courses. Traditional Chinese pages live directly under
 - `docs/home/` and `docs/en/home/`: supporting pages for each locale.
 - `docs/public/`: static assets served from the site root.
 - `docs/.vitepress/config.mts`: locales, navigation, sidebars, base path, and
-  PWA settings, and password hash injection.
-- `docs/.vitepress/theme/`: custom theme components, including the password gate
-  and keyboard navigation.
+  PWA settings.
+- `docs/.vitepress/theme/`: custom theme components and keyboard navigation.
 - `.github/workflows/deploy.yml`: GitHub Pages deployment.
 - `.github/workflows/repository-docs.yml`: lightweight checks for root-level
   Markdown files that are not published to the website.
@@ -80,11 +79,8 @@ program's TM Robot courses. Traditional Chinese pages live directly under
   should update the service worker and caches without user confirmation.
 - Keep the Node.js requirement in `package.json`, `.github/workflows/deploy.yml`,
   and `README.md` synchronized. PWA 2.x requires Node.js 22.14 or newer.
-- Do not expose real passwords or repository secrets. `VITE_SITE_PASSWORD` is
-  supplied by the deployment workflow; the local fallback is only for
-  development.
-- If password hashing is changed, update both `generateSHA256` in
-  `docs/.vitepress/config.mts` and the matching logic in `PageLock.vue`.
+- The website and the bilingual textbook are public. Keep the build independent
+  of repository secrets.
 - Do not edit generated or vendored content in `node_modules/`,
   `docs/.vitepress/cache/`, or `docs/.vitepress/dist/`.
 - Keep `package-lock.json` in sync when dependencies change.

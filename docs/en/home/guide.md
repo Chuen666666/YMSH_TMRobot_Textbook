@@ -11,14 +11,6 @@ Whenever this site says "robot arm", it means the two TM5S robot arms in the YMS
 For a better reading experience, use a tablet or computer. Students in the library can also borrow the library computers.
 :::
 
-::: danger Warning
-This textbook is only for **Taipei Municipal Yang Ming Senior High School students** for learning purposes.
-
-The contents of this textbook **must not be shared outside the school in any form**.
-
-Do not give the textbook contents or the shared password to **non-YMSH students** or any unauthorized third party.
-:::
-
 ## Lesson Levels
 
 The textbook is split into three levels:
@@ -47,7 +39,7 @@ If you find any damage, or if you want to buy extra end tools, tell the library 
 
 ## Editing the Textbook
 
-This textbook is not open for public editing right now. If you find a mistake, notice that a description no longer matches the current system version, or want to suggest new content, contact the author:
+To report a mistake, flag a version difference, or suggest new content, use [GitHub](https://github.com/Chuen666666/YMSH_TMRobot_Textbook) or contact the author:
 
 - Discord: [chuen666666](http://discordapp.com/users/929138508772311150)
 - LINE: [chuen666666](https://line.me/ti/p/PIRT8GwtGk)

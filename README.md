@@ -1,12 +1,10 @@
 # 陽明高中達明機械手臂教材
 
-這是一套提供臺北市立陽明高中 AI 專班使用的達明機械手臂教材。網站以 VitePress 建置，內容包含初階、中階與高階課程，並提供繁體中文及英文版本。
+這是一套由臺北市立陽明高中 AI 專班校友製作的公開達明機械手臂教材。網站以 VitePress 建置，內容包含初階、中階與高階課程，並提供繁體中文及英文版本。
 
 網站：<https://tm.chuen666666.com/>
 
 舊網址 <https://chuen666666.com/YMSH_TMRobot_Textbook/> 會自動導向主網址。
-
-> 本教材僅供校內教學使用，請勿公開教材內容、網站密碼或其他受限制資訊。
 
 ## 開發環境
 
@@ -21,13 +19,6 @@ npm run docs:dev
 ```
 
 啟動後，依終端機顯示的網址開啟本機網站。
-
-網站預設密碼為 `123456`。如需使用其他密碼，可在啟動或建置前設定 `VITE_SITE_PASSWORD` 環境變數：
-
-```powershell
-$env:VITE_SITE_PASSWORD = "your-password"
-npm run docs:dev
-```
 
 ## 常用指令
 
@@ -102,7 +93,7 @@ TMRobot/
 npm run check
 ```
 
-推送至 `main` 分支後，GitHub Actions 會使用儲存庫中的 `SITE_PASSWORD` Secret 建置並部署至 GitHub Pages，並將自訂網域設為 `tm.chuen666666.com`。DNS 需將 `tm` 的 CNAME 指向 `chuen666666.github.io`。
+推送至 `main` 分支後，GitHub Actions 會建置並部署至 GitHub Pages，並將自訂網域設為 `tm.chuen666666.com`。DNS 需將 `tm` 的 CNAME 指向 `chuen666666.github.io`。
 
 若一次推送只修改不會發布到網站的根目錄 `*.md` 文件，GitHub Actions 只會執行輕量的
 Markdown lint 與格式檢查，不會建置或部署網站。`docs/**/*.md` 是正式教材內容，修改後
