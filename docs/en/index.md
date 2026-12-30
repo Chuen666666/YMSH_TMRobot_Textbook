@@ -3,7 +3,7 @@ layout: home
 
 hero:
   name: 'TM Robot Textbook'
-  text: 'YMSH AI Program'
+  text: 'Public Bilingual Lessons'
   tagline: A complete guide from zero basics to competition prep
   image:
     src: /tm-robot-logo.png

@@ -5,7 +5,7 @@ outline: false
 
 # About Us
 
-We are seniors from YMSH AI Program class 112. We made this textbook site simply because we are interested in the robot arm and because we hope YMSH can keep growing in TM Robot competitions. Any YMSH student interested in robot arms can use these notes for free.
+We are alumni of the YMSH AI Program, class 112. We made this textbook because we enjoy working with robot arms and want to share what we learned in TM Robot competitions. Anyone interested in robot arms can use these notes for free.
 
 ## Team
 

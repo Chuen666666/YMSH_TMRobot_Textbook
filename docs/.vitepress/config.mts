@@ -1,18 +1,9 @@
 import {withPwa} from '@vite-pwa/vitepress';
 import {defineConfig} from 'vitepress';
-import crypto from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 
 const SITE_BASE = '/';
 const OUT_DIR = fileURLToPath(new URL('./dist', import.meta.url));
-
-/**
- * 產生混淆後的雜湊值（Base64 + 字串反轉）
- * 這裡的邏輯必須與 PageLock.vue 裡的 hash 函數完全一致
- */
-const generateSHA256 = (str: string) => {
-    return crypto.createHash('sha256').update(str).digest('hex');
-};
 
 const zhNav = [
     {text: '首頁', link: '/'},
@@ -128,11 +119,10 @@ const config = defineConfig({
     outDir: OUT_DIR,
     title: '機械手臂教學',
     titleTemplate: '陽明達明機械手臂教材',
-    description: '給陽明高中 AI 學生專班專屬的達明機械手臂教材',
+    description: '公開的達明機械手臂雙語教材，涵蓋入門操作與競賽技巧',
 
     // 讓網頁在搜尋引擎中不被索引
     head: [
-        ['meta', {name: 'robots', content: 'noindex, nofollow'}],
         ['meta', {name: 'theme-color', content: '#006583'}],
         [
             'link',
@@ -159,7 +149,7 @@ const config = defineConfig({
             id: SITE_BASE,
             name: '陽明高中達明機械手臂教材',
             short_name: '達明機械手臂教材',
-            description: '給陽明高中 AI 學生專班專屬的達明機械手臂教材',
+            description: '公開的達明機械手臂雙語教材，涵蓋入門操作與競賽技巧',
             lang: 'zh-TW',
             start_url: SITE_BASE,
             scope: SITE_BASE,
@@ -216,7 +206,7 @@ const config = defineConfig({
 
         // 頁尾
         footer: {
-            message: '陽明高中 AI 專班專屬教材',
+            message: '由陽明高中 AI 專班校友製作的公開教材',
             copyright: `Copyright © ${new Date().getFullYear()} 陽明高中 AI 專班`
         }
     },
@@ -226,7 +216,7 @@ const config = defineConfig({
             label: '繁體中文',
             lang: 'zh-TW',
             title: '機械手臂教學',
-            description: '給陽明高中 AI 學生專班專屬的達明機械手臂教材',
+            description: '公開的達明機械手臂雙語教材，涵蓋入門操作與競賽技巧',
             themeConfig: {
                 nav: zhNav,
                 sidebar: zhSidebar
@@ -237,24 +227,19 @@ const config = defineConfig({
             lang: 'en-US',
             title: 'TM Robot Lessons',
             titleTemplate: 'YMSH TM Robot Textbook',
-            description: 'A TM Robot textbook for the YMSH AI program',
+            description: 'A public bilingual TM Robot textbook covering basic operation and competition techniques',
             themeConfig: {
                 nav: enNav,
                 sidebar: enSidebar,
                 footer: {
-                    message: 'A textbook for the YMSH AI program',
+                    message: 'A public textbook by YMSH AI Program alumni',
                     copyright: `Copyright © ${new Date().getFullYear()} YMSH AI Program`
                 }
             }
         }
     },
 
-    // Vite 配置：注入加密所需的變數
     vite: {
-        define: {
-            // 這裡會讀取系統環境變數 VITE_SITE_PASSWORD，若無則預設為 123456
-            __SITE_PASSWORD_HASH__: JSON.stringify(generateSHA256(process.env.VITE_SITE_PASSWORD || '123456'))
-        },
         // 如果你有使用自定義組件，這能確保編譯順暢
         ssr: {
             noExternal: ['@vue/repl']
