@@ -12,6 +12,12 @@ updates:
         update-types:
           - minor
           - patch
+    ignore:
+      # Workbox generateSW requires magicast ^0.5.0. Revisit when the PWA toolchain supports 0.6 or later.
+      - dependency-name: magicast
+        update-types:
+          - 'version-update:semver-minor'
+          - 'version-update:semver-major'
   - package-ecosystem: github-actions
     directory: '/'
     schedule:
