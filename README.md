@@ -4,7 +4,7 @@
 
 網站：<https://tm.chuen666666.com/>
 
-舊網址 <https://chuen666666.com/YMSH_TMRobot_Textbook/> 會自動導向主網址。
+舊網址 <https://chuen666666.com/YMSH_TMRobot_Textbook/> 由 Cloudflare 以 301 轉址至主網址，保留子路徑及查詢參數。主網域需要啟用 Cloudflare 代理，個網不需維護轉址頁。
 
 ## 開發環境
 
@@ -18,7 +18,8 @@ npm ci
 npm run docs:dev
 ```
 
-啟動後，依終端機顯示的網址開啟本機網站。
+啟動後，依終端機顯示的網址開啟本機網站。開發與預覽伺服器只供本機使用。
+為了使用已修補的 Vite，目前固定使用 VitePress 2 預發版。更新前請參閱 [SECURITY.md](SECURITY.md)。
 
 ## 常用指令
 
@@ -93,7 +94,10 @@ TMRobot/
 npm run check
 ```
 
-推送至 `main` 分支後，GitHub Actions 會建置並部署至 GitHub Pages，並將自訂網域設為 `tm.chuen666666.com`。DNS 需將 `tm` 的 CNAME 指向 `chuen666666.github.io`。
+請用短期分支送出 PR，通過檢查後合併至受保護的 `main`，再刪除短期分支。
+GitHub Actions 直接將該次檢查建置的靜態檔案部署至 Pages，不需要 `gh-pages` 分支。
+在 Settings → Pages 將來源設為 GitHub Actions，自訂網域設為 `tm.chuen666666.com`，
+並啟用 HTTPS。DNS 的 `tm` CNAME 指向 `chuen666666.github.io`。
 
 若一次推送只修改不會發布到網站的根目錄 `*.md` 文件，GitHub Actions 只會執行輕量的
 Markdown lint 與格式檢查，不會建置或部署網站。`docs/**/*.md` 是正式教材內容，修改後

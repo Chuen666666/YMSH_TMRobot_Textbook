@@ -240,6 +240,8 @@ const config = defineConfig({
     },
 
     vite: {
+        server: {host: '127.0.0.1'},
+        preview: {host: '127.0.0.1'},
         // 如果你有使用自定義組件，這能確保編譯順暢
         ssr: {
             noExternal: ['@vue/repl']

@@ -43,7 +43,7 @@ features:
 }
 
 /* Position and size */
-:deep(.VPHero .image-src) {
+.VPHero .image-src {
   transform: translate(-125px, -80px) !important;
   max-width: none !important;
   width: 320px !important;
@@ -51,12 +51,12 @@ features:
   transition: opacity 0.2s ease-in-out;
 }
 
-:deep(.VPHero .image-container) {
+.VPHero .image-container {
   overflow: visible !important;
 }
 
 @media (max-width: 959px) {
-  :deep(.VPHero .image-src) {
+  .VPHero .image-src {
     width: min(240px, 68vw) !important;
     max-width: 68vw !important;
     transform: translate(-50%, -50%) !important;
@@ -64,7 +64,7 @@ features:
 }
 
 @media (max-width: 639px) {
-  :deep(.VPHero .image-container) {
+  .VPHero .image-container {
     width: min(280px, 82vw) !important;
     height: 260px !important;
   }

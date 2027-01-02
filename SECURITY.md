@@ -1,53 +1,43 @@
-# Dependency Security and Accepted Risks
+# Dependency security
 
-Last reviewed: 2026-11-10
+Last reviewed: 2027-01-02
 
-## Policy
+## Current build
 
-- Use `package-lock.json` and `npm ci` to reproduce the documentation build environment.
-- GitHub Dependabot checks npm and GitHub Actions weekly. Vulnerability alerts and automated security updates are enabled.
-- Do not use `npm audit fix --force`, incompatible overrides, or toolchain downgrades merely to report zero findings.
-- A patched dependency set must pass Markdown checks, name-registry validation, formatting, and the complete VitePress build before an accepted risk is closed.
+The textbook is public. Only the static output in `docs/.vitepress/dist`
+is deployed to GitHub Pages. PRs validate the site without deployment
+permissions. The deployment job on protected `main` uses Pages and OIDC
+permissions, not repository write access. Keep development and preview
+servers on loopback; do not expose them to untrusted networks.
 
-## Risk Snapshot on 2026-11-10
+## Resolved development-server advisories
 
-`npm audit` reported 3 affected package nodes: 2 moderate, 1 high, and 0 critical. The three nodes summarize the `vitepress` → `vite` → `esbuild` dependency path; the Vite node itself aggregates several advisories.
+The previous lockfile selected VitePress 1.6.4, Vite 5.4.21, and esbuild
+0.21.5. VitePress 1.x requires Vite 5, so an ordinary patch update could
+not resolve all ten Dependabot findings. The current lockfile uses
+VitePress 2.0.0-alpha.21 with Vite 8.4.6 shared by the PWA tooling.
+The old esbuild dependency and its install-script permission are gone.
 
-### esbuild Development-Server Cross-Site Reads
+- [Vite development server remote code execution](https://github.com/advisories/GHSA-p4f5-76q4-ffq7)
+  affected network-exposed development servers, not the static site.
+- [esbuild cross-site reads](https://github.com/advisories/GHSA-67mh-4wv8-2f99)
+  affected the esbuild development server.
+- Other Vite advisories covered [source maps](https://github.com/advisories/GHSA-4w7w-66w2-5vf9),
+  [Windows paths](https://github.com/advisories/GHSA-fx2h-pf6j-xcff),
+  [file access](https://github.com/advisories/GHSA-rq7h-c2jc-7f22),
+  [middleware](https://github.com/advisories/GHSA-9jrq-w75r-8gcw), and
+  editor handling ([UNC paths](https://github.com/advisories/GHSA-v6wh-96g9-6wx3),
+  [escaping](https://github.com/advisories/GHSA-698v-4r3x-3vcv),
+  [path checks](https://github.com/advisories/GHSA-587h-7wmj-h5pm),
+  [arguments](https://github.com/advisories/GHSA-r825-w8mm-5pxw)).
 
-- Advisory: [GHSA-67mh-4wv8-2f99](https://github.com/advisories/GHSA-67mh-4wv8-2f99)
-- Impact: Another website may be able to send requests to the development server and read its responses.
-- Boundary: This affects the development server only. GitHub Pages does not run an esbuild server.
-- Status: Temporarily accepted. `npm audit` reports `fixAvailable: false` for the current dependency path.
+## Maintenance
 
-### Vite Development Server and launch-editor
+VitePress 2 is a prerelease. Pin it exactly and re-evaluate when a stable
+version supports patched Vite. Keep weekly Dependabot checks for npm and
+GitHub Actions. Review new alerts, network exposure, and build changes
+rather than dismissing advisories based on development scope alone.
 
-- Advisories: [GHSA-4w7w-66w2-5vf9](https://github.com/advisories/GHSA-4w7w-66w2-5vf9), [GHSA-v6wh-96g9-6wx3](https://github.com/advisories/GHSA-v6wh-96g9-6wx3), [GHSA-698v-4r3x-3vcv](https://github.com/advisories/GHSA-698v-4r3x-3vcv), [GHSA-r825-w8mm-5pxw](https://github.com/advisories/GHSA-r825-w8mm-5pxw), [GHSA-587h-7wmj-h5pm](https://github.com/advisories/GHSA-587h-7wmj-h5pm), [GHSA-9jrq-w75r-8gcw](https://github.com/advisories/GHSA-9jrq-w75r-8gcw), [GHSA-rq7h-c2jc-7f22](https://github.com/advisories/GHSA-rq7h-c2jc-7f22), and [GHSA-fx2h-pf6j-xcff](https://github.com/advisories/GHSA-fx2h-pf6j-xcff).
-- Impact: The findings cover optimized-dependency source-map path traversal, Windows UNC and editor-argument handling, cross-origin script execution through custom middleware, and bypasses of `server.fs.allow` or `server.fs.deny`.
-- Boundary: Production is a static GitHub Pages site and has no Vite development server or launch-editor endpoint.
-- Status: Temporarily accepted. VitePress 1.6.4 currently has no npm-audit-compatible path to a patched Vite version. Dependabot also could not create a security update because no compatible patched release exists.
-
-## Existing Mitigations
-
-- Use `npm run docs:dev` locally only. Do not bind it to a public interface or expose it to an untrusted network.
-- Pull requests run documentation and build validation only. GitHub Pages deployment occurs only from protected `main`.
-- Branch protection requires `markdown-quality` and prevents force-pushes and deletion of `main`.
-- GitHub Pages deploys only the static `docs/.vitepress/dist` output, not Vite, VitePress, esbuild, or `node_modules`.
-
-## Re-evaluation Triggers
-
-Re-evaluate this register when any of the following occurs:
-
-- VitePress publishes a stable release that supports patched Vite and esbuild versions.
-- Dependabot can create the corresponding security-update pull request.
-- The development server must be exposed to a LAN, the public internet, or untrusted users.
-- A new advisory affects build output or the GitHub Pages runtime rather than only the development server.
-- VitePress, Vite, the PWA plugin, Vue, or Node.js receives a major update.
-
-Run the following validation during re-evaluation:
-
-```bash
-npm ci
-npm audit --json
-npm run check
-```
+Use `npm ci`, `npm audit`, and `npm run check` to verify proposed fixes.
+Check generated pages in both languages and the PWA after toolchain changes.
+Record changes here. Do not use forced audit fixes or unsupported overrides.
